@@ -174,7 +174,7 @@ PFW_SIGN_KEY_FILE=${PFW_SIGN_KEY_FILE:-RPM-GPG-KEY-postgres1st}
 # --- toolchain images ---------------------------------------------------------
 # Must satisfy: pmm go.mod (go 1.26.5), grafana go.mod (1.25.9) and .nvmrc
 # (node >=22 <25); the pmm UI needs node >=22 with yarn classic.
-PFW_GO_IMAGE=${PFW_GO_IMAGE:-golang:1.26.5}
+PFW_GO_IMAGE=${PFW_GO_IMAGE:-golang:1.26.10}
 PFW_NODE_IMAGE=${PFW_NODE_IMAGE:-node:24}
 PFW_UI_NODE_IMAGE=${PFW_UI_NODE_IMAGE:-node:22}
 # Tag is bumped whenever the image's package list changes -- build_rpmbuilder_image()

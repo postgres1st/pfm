@@ -1,0 +1,33 @@
+---
+name: Go build
+
+# Compiles every Go package (including test files, via go vet) on every pull
+# request, Dependabot included. No path filters on purpose: a dependency bump
+# touches go.mod/go.sum only, and that is exactly what broke main before this
+# workflow existed (client_golang v1.25.0 changed v1.API.Query's return values).
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: go build ./...
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go release
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ${{ github.workspace }}/go.mod
+
+      - name: Build all packages
+        run: go build ./...
+
+      - name: Vet all packages (compiles test files too)
+        run: go vet ./...
